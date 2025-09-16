@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library System</title>
+</head>
+<body>
+  <script>
+    function welcome() {
+      console.log("Welcome to the library!");
+    }
+
+    function countBooks() {
+      let fiction = 10;
+      let nonFiction = 7;
+      let total = fiction + nonFiction;
+      console.log("Total books on shelf: " + total);
+    }
+
+    welcome();
+    countBooks();
+
+    function borrowBook(name, days) {
+      if (!name) {
+        name = "Unknown Book";
+      }
+      console.log('You borrowed "' + name + '" for ' + days + ' days.');
+    }
+
+    borrowBook("The Great Gatsby", 7);
+    borrowBook("1984", 5);
+    borrowBook(undefined, 3);
+
+    function calculateLateFee(daysLate) {
+      return daysLate * 2;
+    }
+
+    let fee = calculateLateFee(5);
+    console.log("Late fee is: " + fee);
+
+    function checkOverdue(days) {
+      if (days > 14) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+
+    console.log("Is 10 days overdue? " + checkOverdue(10));
+    console.log("Is 20 days overdue? " + checkOverdue(20));
+
+    function pagesRead(perDay, days) {
+      return perDay * days;
+    }
+
+    function totalReading(perDay, days) {
+      let pages = pagesRead(perDay, days);
+      pages = pages + 15; 
+      return pages;
+    }
+
+    let progress = totalReading(30, 5);
+    console.log("Reading progress: " + progress);
+
+    let library = "City Library";
+
+    function showLibrary() {
+      console.log("Library name: " + library);
+      let section = "History";
+      console.log("Section: " + section);
+    }
+
+    showLibrary();
+
+    try {
+      console.log(section);
+    } catch (error) {
+      console.log("Error: " + error.message);
+    }
+
+    console.log("Books available: " + books);
+    var books = 120;
+  </script>
+</body>
+</html>
